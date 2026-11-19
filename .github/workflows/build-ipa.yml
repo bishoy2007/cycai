@@ -25,11 +25,17 @@ jobs:
 
       - name: Generate Xcode project
         working-directory: ios
+        env:
+          TUIST_PROJECT_NAME: CYCAI
+          TUIST_TARGET_NAME: CYCAI
+          TUIST_APP_NAME: "CYC AI"
+          TUIST_BUNDLE_ID: co.median.ios.yeqenwx
         run: tuist generate --no-open
 
       - name: Build (unsigned, for iPhone)
         working-directory: ios
         run: |
+          ls -la
           xcodebuild \
             -workspace CYCAI.xcworkspace \
             -scheme CYCAI \
