@@ -14,6 +14,7 @@ jobs:
       - name: Install Tuist
         run: |
           brew tap tuist/tuist
+          brew trust tuist/tuist || true
           brew install --formula tuist
 
       - name: Generate Xcode project
