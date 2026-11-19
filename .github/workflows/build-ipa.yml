@@ -17,6 +17,12 @@ jobs:
           brew trust tuist/tuist || true
           brew install --formula tuist
 
+      - name: Configure Median package registry
+        run: |
+          swift package-registry set --global --scope median https://packages.median.co
+          mkdir -p ~/.swiftpm/security/fingerprints
+          rm -f ~/.swiftpm/security/fingerprints/median.*.json
+
       - name: Generate Xcode project
         working-directory: ios
         run: tuist generate --no-open
